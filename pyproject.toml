@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_mailhog"
-version = "1.0.8"
+version = "1.1.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -25,13 +25,18 @@ cli_version = "1.3.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
 # Do not edit manually — re-run `splent feature:contract --write` to refresh.
+# Preserved across refreshes: description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis)
+# and provides.routes_manual (routes built from configuration at
+# registration time, which have no literal path to find in source).
 [tool.splent.contract]
 description = "Mailhog SMTP trap for development — overrides mail SMTP settings"
+archetype = "config"
 env = "dev"
 
 [tool.splent.contract.provides]
 routes     = []
-blueprints = []
+blueprints = ["mailhog_bp"]
 models     = []
 commands   = []
 hooks      = ["layout.authenticated_sidebar"]
@@ -50,7 +55,7 @@ services  = []
 templates = []
 models    = []
 hooks     = ["layout.authenticated_sidebar"]
-routes    = false
+routes    = true
 
 [tool.splent.contract.docker]
 services   = ["splent_feature_mailhog"]
