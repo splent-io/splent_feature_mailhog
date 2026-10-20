@@ -42,7 +42,7 @@ docker     = ["docker-compose.yml"]
 
 [tool.splent.contract.requires]
 features = []
-env_vars = ["MAILHOG_HOST", "MAILHOG_SMTP_PORT", "MAILHOG_UI_HOST_PORT", "MAIL_DEFAULT_SENDER"]
+env_vars = ["MAILHOG_HOST", "MAILHOG_SMTP_PORT", "MAILHOG_UI_HOST_PORT"]
 signals  = []
 
 [tool.splent.contract.extensible]
