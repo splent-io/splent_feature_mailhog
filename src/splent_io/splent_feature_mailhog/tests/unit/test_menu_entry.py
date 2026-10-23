@@ -3,8 +3,9 @@
 Mailhog runs in a container of its own, so the entry is an address on the
 host port the product configured and not an endpoint, and it opens in a new
 tab. An address has no screen whose roles it could take, so the entry names
-its role, and only administrators see it; the transition hook asks the same
-question.
+its role, and only administrators see it. The transition hook keeps the
+audience it had for its last minor: every account the signed-in sidebar is
+drawn for.
 """
 
 from contextlib import contextmanager
@@ -86,4 +87,8 @@ def test_an_administrator_sees_it(app):
 def test_nobody_else_sees_it(app, account):
     with serving(app, account):
         assert menu("admin") == []
-        assert mailhog_sidebar_link() == ""
+
+
+def test_the_transition_hook_draws_the_link_it_drew_before(app):
+    with serving(app, REFUSED[0]):
+        assert 'href="http://localhost:8125"' in mailhog_sidebar_link()
