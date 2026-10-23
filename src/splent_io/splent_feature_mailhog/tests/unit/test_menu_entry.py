@@ -1,9 +1,10 @@
 """Mailhog's web UI in the application shell's menu registry.
 
 Mailhog runs in a container of its own, so the entry is an address on the
-host port the product configured and not an endpoint. An address has no
-screen whose roles it could take, so the entry names its role, and only
-administrators see it; the transition hook asks the same question.
+host port the product configured and not an endpoint, and it opens in a new
+tab. An address has no screen whose roles it could take, so the entry names
+its role, and only administrators see it; the transition hook asks the same
+question.
 """
 
 from contextlib import contextmanager
@@ -70,11 +71,14 @@ def test_the_entry_points_at_the_configured_port(app):
     assert item.section == "admin"
     assert item.icon == "mail"
     assert item.roles == ("admin",)
+    assert item.external is True
 
 
 def test_an_administrator_sees_it(app):
     with serving(app, ADMIN):
-        assert [entry["key"] for entry in menu("admin")] == ["mailhog"]
+        (entry,) = menu("admin")
+        assert entry["key"] == "mailhog"
+        assert entry["external"] is True
         assert 'href="http://localhost:8125"' in mailhog_sidebar_link()
 
 

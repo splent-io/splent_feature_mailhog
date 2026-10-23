@@ -11,9 +11,9 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
-    # The sidebar entry goes through the framework's menu registry, which
-    # the framework has had since 1.20.0.
-    "splent_framework>=1.20.0",
+    # The sidebar entry goes through the framework's menu registry and
+    # opens in a new tab, which register_menu_item takes since 1.21.0.
+    "splent_framework>=1.21.0",
 ]
 
 [tool.setuptools]
