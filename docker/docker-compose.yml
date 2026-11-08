@@ -1,7 +1,7 @@
 services:
 
   splent_feature_mailhog:
-    image: mailhog/mailhog:latest
+    image: mailhog/mailhog:v1.0.1@sha256:8d76a3d4ffa32a3661311944007a415332c4bb855657f4f6c57996405c009bea
     restart: always
     ports:
       - "${MAILHOG_SMTP_HOST_PORT}:1025"
