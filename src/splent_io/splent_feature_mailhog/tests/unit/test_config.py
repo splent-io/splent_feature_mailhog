@@ -27,8 +27,8 @@ def test_it_sets_the_keys_mail_reads(monkeypatch):
 
 def test_it_leaves_the_sender_to_mail(monkeypatch):
     app = Flask(__name__)
-    app.config["MAIL_FROM"] = "no-reply@uvlhub.io"
+    app.config["MAIL_FROM"] = "no-reply@example.org"
 
     inject_config(app)
 
-    assert app.config["MAIL_FROM"] == "no-reply@uvlhub.io"
+    assert app.config["MAIL_FROM"] == "no-reply@example.org"
